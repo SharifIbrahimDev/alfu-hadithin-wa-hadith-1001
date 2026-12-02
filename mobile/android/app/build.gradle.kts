@@ -10,6 +10,7 @@ plugins {
 
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
+println(">>> KeystorePropertiesFile: ${keystorePropertiesFile.absolutePath}, exists=${keystorePropertiesFile.exists()}")
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
@@ -40,15 +41,22 @@ android {
     signingConfigs {
         create("release") {
             val keyAliasProp = keystoreProperties.getProperty("keyAlias")
-            val keyPasswordProp = keystoreProperties.getProperty("keyPassword")
-            val storeFileProp = keystoreProperties.getProperty("storeFile")
-            val storePasswordProp = keystoreProperties.getProperty("storePassword")
+                ?: keystoreProperties.getProperty("\uFEFFkeyAlias")
+                ?: "upload"
+            val keyPasswordProp = keystoreProperties.getProperty("keyPassword")?.trim()
+            val storeFileProp = keystoreProperties.getProperty("storeFile")?.trim()
+            val storePasswordProp = keystoreProperties.getProperty("storePassword")?.trim()
 
-            if (storeFileProp != null && file(storeFileProp).exists()) {
-                keyAlias = keyAliasProp
+            val resolvedStoreFile = if (storeFileProp != null) file(storeFileProp) else null
+
+            if (storeFileProp != null && resolvedStoreFile != null && resolvedStoreFile.exists() && keyPasswordProp != null && storePasswordProp != null) {
+                keyAlias = keyAliasProp.trim()
                 keyPassword = keyPasswordProp
-                storeFile = file(storeFileProp)
+                storeFile = resolvedStoreFile
                 storePassword = storePasswordProp
+                println(">>> [SUCCESS] release signingConfig properly configured for alias: $keyAlias")
+            } else {
+                println(">>> [WARNING] release signingConfig missing required properties or keystore file!")
             }
         }
     }

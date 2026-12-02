@@ -344,8 +344,7 @@ class _HadithReaderScreenState extends State<HadithReaderScreen> {
         '"${hadith.englishTranslation}"\n'
         'Companion Narrator: ${hadith.narratorEn}\n'
         'Reference: ${hadith.takhrij}\n'
-        'Grading: ${hadith.grading}\n\n'
-        '📖 Read more: https://github.com/SharifIbrahimDev/alfu-hadithin-wa-hadith-1001';
+        'Grading: ${hadith.grading}';
 
     Clipboard.setData(ClipboardData(text: text));
     ScaffoldMessenger.of(context).showSnackBar(

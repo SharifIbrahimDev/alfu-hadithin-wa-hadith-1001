@@ -21,7 +21,7 @@ function Resolve-FlutterCommand {
 
     foreach ($p in $regPaths) {
         $candidate = Join-Path $p "flutter.bat"
-        if (Test-Path $candidate) {
+        if (Test-Path $candidate -ErrorAction SilentlyContinue) {
             $env:PATH = "$p;$env:PATH"
             Write-Host "  -> Added Flutter to session PATH from: $p" -ForegroundColor Gray
             return "flutter"
@@ -29,8 +29,8 @@ function Resolve-FlutterCommand {
     }
 
     $commonDirs = @(
-        "C:\flutter\bin",
         "C:\src\flutter\bin",
+        "C:\flutter\bin",
         "C:\tools\flutter\bin",
         "C:\Program Files\flutter\bin",
         "$env:USERPROFILE\flutter\bin",
@@ -46,7 +46,7 @@ function Resolve-FlutterCommand {
 
     foreach ($dir in $commonDirs) {
         $candidate = Join-Path $dir "flutter.bat"
-        if (Test-Path $candidate) {
+        if (Test-Path $candidate -ErrorAction SilentlyContinue) {
             $env:PATH = "$dir;$env:PATH"
             Write-Host "  -> Found Flutter at: $dir" -ForegroundColor Green
             return "flutter"

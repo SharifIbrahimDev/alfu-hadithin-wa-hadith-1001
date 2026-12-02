@@ -1,7 +1,7 @@
 name: alfu_hadithin_wa_hadith
 description: 1001 Authentic Hadith Compendium compiled by Ibrahim Sharif Abubakar
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+3
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

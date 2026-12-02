@@ -74,8 +74,7 @@ class _ShareCardDialogState extends State<ShareCardDialog> {
       await file.writeAsBytes(pngBytes);
 
       final shareText = '✨ 1001 Authentic Hadith — ${widget.hadith.idStr}\n'
-          'Author & Compiler: Ibrahim Sharif Abubakar\n'
-          '📖 Read more: https://github.com/SharifIbrahimDev/alfu-hadithin-wa-hadith-1001';
+          'Author & Compiler: Ibrahim Sharif Abubakar';
 
       await Share.shareXFiles(
         [XFile(file.path, mimeType: 'image/png')],
