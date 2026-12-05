@@ -1,8 +1,50 @@
+<p align="center">
+  <img src="./mobile/assets/icon/app_icon.png" alt="1001 Authentic Hadith App Icon" width="120" />
+</p>
+
 # «أَلْفُ حَدِيثٍ وَحَدِيثٌ فِي صَحِيحِ سُنَنِ خَيْرِ الْبَرِيَّةِ ﷺ»
 ## 1001 Authentic Hadith: The Definitive Thematic Compendium of Strictly Authentic Prophetic Traditions
 
 **Author & Compiler (المؤلف والجامع والمحقق):** **Ibrahim Sharif Abubakar** (*إِبْرَاهِيم شَرِيف أَبُوبَكْر*)  
-**Source Methodology:** Strictly authentic traditions sourced from **39 Canonical Sunnah Authorities** (*Sahih al-Bukhari*, *Sahih Muslim*, the *Sunan*, *Muwatta Malik*, *Musnad Ahmad*, and classical commentaries) indexed via *Maktaba Shamela*.
+**Source Methodology:** Strictly authentic traditions sourced from **39 Canonical Sunnah Authorities** (*Sahih al-Bukhari*, *Sahih Muslim*, the *Sunan*, *Muwatta Malik*, *Musnad Ahmad*, and classical commentaries) indexed via *Maktaba Shamela*.  
+**Android Package ID:** `com.sharifibrahimdev.alfuhadithinwahadith`  
+**Latest Release:** `1.0.1+3` (Flutter / Android)  
+**Google Play:** [1001 Authentic Hadiths on Google Play](https://play.google.com/store/apps/details?id=com.sharifibrahimdev.alfuhadithinwahadith)
+
+---
+
+## 📱 Mobile Application Features
+
+Built with **Flutter** for a fast, distraction-free, **100% offline** reading experience with **zero ads** and **zero tracking** ([Privacy Policy](./PRIVACY_POLICY.md)):
+
+- **Home Dashboard & Progress Tracking**:
+  - **Hadith of the Day** card with daily rotation and direct sharing.
+  - **Continue Reading** shortcut to resume right where you left off.
+  - Overall compendium progress tracker (`X / 1001` Hadiths read) and per-chapter progress bars.
+- **Continuous E-Book Reader & Swipeable Hadith Reader**:
+  - **Book Reader Mode**: Read sequentially across the Front Matter, *Muqaddimah*, *Tamheed*, all **1,001 Hadiths**, Bibliography, and *Khatimah*, complete with a chapter dropdown and Jump-to-Hadith dialog.
+  - **Hadith Reader Mode**: Swipeable card-by-card reading with one-tap copy, bookmarking, audio playback, and image card sharing.
+- **3-Edition Offline PDF Export & Printing Suite**:
+  - Generate print-ready A4 PDFs completely offline using bundled **Amiri** Arabic typography (`Amiri-Regular.ttf`, `Amiri-Bold.ttf`).
+  - Export either the **complete 1,001-Hadith compendium** (with cover page, table of contents, and bibliography) or **individual chapters** in three editions:
+    1. **Bilingual Edition** (*Arabic + English + Fawa'id*)
+    2. **Arabic Only Edition** (*النسخة العربية الكاملة*)
+    3. **English Only Edition**
+  - Built-in PDF viewer with native save, print, and share support.
+- **Bilingual Search & Thematic Filtering**:
+  - Instant search across Arabic *matn* (with or without *Tashkeel*), English translation, companion narrator, *Takhrij*, and benefits.
+  - Filter by thematic category, browse recent search history, or toggle **Bookmarked Only**.
+- **Bilingual Audio Recitation (TTS)**:
+  - On-device Text-to-Speech supporting **Both (Arabic -> English)**, **Arabic Only**, and **English Only** playback modes, plus independent Arabic and English speech-rate controls.
+- **Customizable Reading Themes & Typography**:
+  - Choose between **Dark Mode** (default), **Warm Sepia**, and **Light Mode**, with adjustable Arabic and English font sizes.
+- **Daily Reminders & Android Home Screen Widget**:
+  - Configurable daily local notification at your preferred time that deep-links straight to the Hadith of the Day (`SCHEDULE_EXACT_ALARM`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`).
+  - Android Home Screen quick-launch widget (`HadithWidgetProvider`).
+- **Shareable Hadith Cards**:
+  - Generate clean visual Hadith cards with Arabic text, English translation, narrator, reference, and grading for sharing on WhatsApp, social media, and messaging apps.
+- **Interactive 39-Source Bibliography**:
+  - In-app reference guide detailing all 39 canonical Hadith collections and classical commentaries.
 
 ---
 
@@ -78,18 +120,58 @@ Every entry follows this uniform schema:
 
 ---
 
-## 📱 Mobile Application Features
+## 🗂️ Repository Structure
 
-- **Continuous Book Reader**: Sequential reading mode from Hadith #0001 to #1001 with quick chapter dropdown navigation and jump-to-hadith dialogs.
-- **PDF Viewer & Downloader**: Export complete compendium or individual chapters as A4 PDFs with instant download to device storage and native sharing.
-- **Audio Recitation (TTS)**: High quality text-to-speech for Arabic matn and English translation.
-- **Visual Themes**: Sleek Dark Mode (default), Warm Sepia Paper, and Crisp Light Mode.
-- **Bilingual Search**: Instant indexing across Arabic (with/without tashkeel) and English text.
-- **Daily Reminders**: Configurable local notifications delivering a Hadith of the Day.
-- **Social Sharing**: One-tap shareable graphics cards with authentic Hadith text and grading.
+```text
+├── mobile/                   # Flutter application (Dart, Android, bundled fonts & JSON data)
+│   ├── lib/                  # Screens, providers, services (Hadith, PDF export, notifications), widgets
+│   ├── assets/               # Offline hadiths.json, chapters.json, Amiri fonts & app icon
+│   ├── android/              # Android configuration, Gradle signing & HadithWidgetProvider
+│   └── test/                 # Flutter unit & widget tests
+├── book/                     # Complete bilingual Markdown manuscript (22 files)
+├── data/                     # Root synchronized JSON dataset (hadiths.json & chapters.json)
+├── tools/                    # Data verification & Play Store bundle build scripts
+├── BIBLIOGRAPHY.md           # 39 canonical Hadith sources & commentaries
+├── PLAY_STORE_GUIDE.md       # Android signing & Play Console submission guide
+├── PLAY_STORE_LISTING.md     # Bilingual Google Play Store listing copy
+└── PRIVACY_POLICY.md         # Offline-first privacy policy
+```
 
 ---
 
-## 📜 Canonical Bibliography (39 Primary Sources)
+## 🛠️ Building, Testing & Releasing
 
-Refer to [**`BIBLIOGRAPHY.md`**](./BIBLIOGRAPHY.md) for the complete list of 39 canonical Hadith collections, musnads, legal sourcebooks, and classical commentaries utilized in compiling this work.
+Requires **Flutter SDK** (`>=3.0.0 <4.0.0`) and **Java 17** for Android builds.
+
+### Run Locally
+```bash
+cd mobile
+flutter pub get
+flutter run
+```
+
+### Run Verification & Tests
+```powershell
+# Verify 1001-hadith dataset integrity and core source files
+powershell -ExecutionPolicy Bypass -File .\tools\verify_pdf_and_hadith_system.ps1
+
+# Analyze & run Flutter tests
+cd mobile
+flutter analyze
+flutter test
+```
+
+### Build Signed Play Store App Bundle (`.aab`)
+Configure `mobile/android/key.properties` (see [`PLAY_STORE_GUIDE.md`](./PLAY_STORE_GUIDE.md)), then run:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\build_playstore_bundle.ps1
+```
+Output bundle: `mobile/build/app/outputs/bundle/release/app-release.aab`
+
+---
+
+## 📜 Canonical Bibliography, Privacy & Contact
+
+- **Canonical Bibliography:** See [`BIBLIOGRAPHY.md`](./BIBLIOGRAPHY.md) for the complete list of 39 canonical Hadith collections, musnads, legal sourcebooks, and classical commentaries utilized in compiling this work.
+- **Privacy Policy:** See [`PRIVACY_POLICY.md`](./PRIVACY_POLICY.md).
+- **Author & Developer Contact:** Ibrahim Sharif Abubakar — `sharifibrahimdev@gmail.com`
